@@ -365,23 +365,32 @@
 <div class="ls-request-brand reveal" aria-label="Love Story Catering">
 <img alt="Love Story Catering" decoding="async" height="144" loading="lazy" src="assets/images/brand-logo.webp" width="172"/>
 </div>
-<form class="ls-form ls-form-light reveal ls-request-pro" id="mainForm">
+<form class="ls-form ls-form-light reveal ls-request-pro" id="mainForm" method="post">
 <div class="ls-form-top">
-<span class="ls-form-step">Предварительный расчёт</span>
-<strong>Расскажите о событии</strong>
-<p>Несколько деталей помогут сразу подготовить более точное предложение.</p>
+<span class="ls-form-step">Бесплатный расчёт</span>
+<strong>Запросите расчёт кейтеринга</strong>
+<p>Выберите, как с нами связаться. Детали можно добавить ниже.</p>
 </div>
 <div class="ls-form-fields">
-<label><span>Имя</span><input autocapitalize="words" autocomplete="name" enterkeyhint="next" name="name" placeholder="Ваше имя" required=""/></label>
-<label><span>Телефон</span><input autocomplete="tel" enterkeyhint="next" inputmode="tel" name="phone" placeholder="+7 ___ ___-__-__" required="" type="tel"/></label>
-<label><span>Тип мероприятия</span><select name="event" required=""><option value="">Выберите тип</option><option>Свадьба</option><option>Корпоратив</option><option>Фуршет</option><option>Деловая встреча</option><option>Банкет</option><option>День рождения / юбилей</option><option>Другое</option></select></label>
-<label><span>Дата мероприятия</span><input autocomplete="off" name="date" type="date"/></label>
-<label><span>Количество гостей</span><input autocomplete="off" inputmode="numeric" min="1" name="guests" placeholder="Например, 50" type="number"/></label>
-<label class="ls-form-wide"><span>Пожелания</span><textarea name="message" placeholder="Площадка, формат, меню или другие детали" rows="3"></textarea></label>
+<label><span>Телефон для связи</span><input aria-describedby="mainForm-phone-hint" autocomplete="tel" enterkeyhint="next" inputmode="tel" name="phone" placeholder="+7 999 123-45-67" maxlength="32" type="tel"/><small class="ls-request-hint" id="mainForm-phone-hint">Например, +7 999 123-45-67</small></label>
+<label><span>Как к вам обращаться</span><input autocapitalize="words" autocomplete="name" enterkeyhint="next" name="name" placeholder="Ваше имя" maxlength="80"/></label>
+<details class="ls-request-details ls-form-wide">
+<summary>Добавить детали мероприятия</summary>
+<div class="ls-form-fields">
+<label><span>Тип мероприятия</span><select name="event"><option value="">Выберите тип</option><option>Свадьба</option><option>Корпоратив</option><option>Фуршет</option><option>Деловая встреча</option><option>Банкет</option><option>День рождения / юбилей</option><option>Бесплатная дегустация</option><option>Другое</option></select></label>
+<label><span>Дата</span><input name="date" type="date"/></label>
+<label><span>Количество гостей</span><input inputmode="numeric" min="1" name="guests" placeholder="Например, 50" type="number"/></label>
+<label class="ls-form-wide"><span>Пожелания</span><textarea name="message" placeholder="Площадка, меню или другие детали" rows="3" maxlength="600"></textarea></label>
 </div>
-<div aria-label="Преимущества расчёта" class="ls-form-trust"><span>Бесплатный расчёт</span><span>Меню под формат</span><span>Без обязательств</span></div>
-<button class="ls-btn ls-form-submit" type="submit"><span>Получить расчёт</span><b aria-hidden="true">→</b></button>
-<div class="ls-form-note">Свяжемся с вами, уточним детали и подготовим предложение.</div><div class="ls-consent">Отправляя заявку, вы соглашаетесь с <a href="privacy.html">политикой обработки персональных данных</a>.</div>
+</details>
+</div>
+<div class="ls-contact-actions">
+<a class="ls-contact-action ls-contact-action--whatsapp" data-contact="whatsapp" href="https://wa.me/79262062799" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12.04 2a9.84 9.84 0 0 0-8.48 14.82L2 22l5.31-1.51A9.96 9.96 0 1 0 12.04 2Zm0 17.98a8.04 8.04 0 0 1-4.1-1.12l-.29-.17-3.15.9.92-3.07-.19-.31a8.05 8.05 0 1 1 6.81 3.77Zm4.42-6.03c-.24-.12-1.43-.7-1.65-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.01-.37-1.93-1.19-.71-.63-1.19-1.42-1.33-1.66-.14-.24-.01-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.47-.39-.4-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2.01 0 1.18.86 2.33.98 2.49.12.16 1.7 2.59 4.11 3.63.58.25 1.02.4 1.37.51.58.18 1.1.16 1.52.1.46-.07 1.43-.58 1.63-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28Z" fill="currentColor"></path></svg><span>Связаться в WhatsApp</span></a>
+<a class="ls-contact-action ls-contact-action--telegram" data-contact="telegram" href="https://t.me/+79262062799" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21.62 3.23 2.7 10.53c-1.29.52-1.28 1.24-.23 1.56l4.85 1.51 1.86 5.77c.23.64.12.89.8.89.53 0 .76-.24 1.05-.52l2.33-2.26 4.84 3.57c.89.49 1.53.24 1.75-.82l3.17-14.94c.33-1.32-.5-1.92-1.5-1.56ZM8.08 13.25l10.94-6.9c.55-.33 1.05-.15.64.22l-9.02 8.14-.35 3.74-2.21-5.2Z" fill="currentColor"></path></svg><span>Связаться в Telegram</span></a>
+<a class="ls-contact-action ls-contact-action--phone js-goal-phone" href="tel:+74951180303"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5l2.8.7a2 2 0 0 1 1.8 2.1Z"/></svg><span>Позвонить</span></a>
+</div>
+<p class="ls-form-note">Заполненные поля попадут в черновик сообщения. Ничего не отправится автоматически.</p>
+<div class="ls-consent">Перед отправкой ознакомьтесь с <a href="privacy.html">политикой обработки персональных данных</a>.</div>
 </form>
 
 </div>
@@ -397,7 +406,7 @@
 <a class="ls-contact-email" href="mailto:info@lscate.ru">info@lscate.ru</a>
 <div class="ls-social-icons ls-social-icons-contact">
 <a aria-label="WhatsApp" class="ls-social-icon whatsapp js-goal-whatsapp" href="https://wa.me/79262062799" rel="noopener" target="_blank"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12.04 2a9.84 9.84 0 0 0-8.48 14.82L2 22l5.31-1.51A9.96 9.96 0 1 0 12.04 2Zm0 17.98a8.04 8.04 0 0 1-4.1-1.12l-.29-.17-3.15.9.92-3.07-.19-.31a8.05 8.05 0 1 1 6.81 3.77Zm4.42-6.03c-.24-.12-1.43-.7-1.65-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.01-.37-1.93-1.19-.71-.63-1.19-1.42-1.33-1.66-.14-.24-.01-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.47-.39-.4-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2.01 0 1.18.86 2.33.98 2.49.12.16 1.7 2.59 4.11 3.63.58.25 1.02.4 1.37.51.58.18 1.1.16 1.52.1.46-.07 1.43-.58 1.63-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28Z" fill="currentColor"></path></svg><span class="ls-social-label">WhatsApp</span></a>
-<a aria-label="Telegram" class="ls-social-icon telegram js-goal-telegram" href="tg://resolve?phone=79262062799"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M21.62 3.23 2.7 10.53c-1.29.52-1.28 1.24-.23 1.56l4.85 1.51 1.86 5.77c.23.64.12.89.8.89.53 0 .76-.24 1.05-.52l2.33-2.26 4.84 3.57c.89.49 1.53.24 1.75-.82l3.17-14.94c.33-1.32-.5-1.92-1.5-1.56ZM8.08 13.25l10.94-6.9c.55-.33 1.05-.15.64.22l-9.02 8.14-.35 3.74-2.21-5.2Z" fill="currentColor"></path></svg><span class="ls-social-label">Telegram</span></a>
+<a aria-label="Telegram" class="ls-social-icon telegram js-goal-telegram" href="https://t.me/+79262062799" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M21.62 3.23 2.7 10.53c-1.29.52-1.28 1.24-.23 1.56l4.85 1.51 1.86 5.77c.23.64.12.89.8.89.53 0 .76-.24 1.05-.52l2.33-2.26 4.84 3.57c.89.49 1.53.24 1.75-.82l3.17-14.94c.33-1.32-.5-1.92-1.5-1.56ZM8.08 13.25l10.94-6.9c.55-.33 1.05-.15.64.22l-9.02 8.14-.35 3.74-2.21-5.2Z" fill="currentColor"></path></svg><span class="ls-social-label">Telegram</span></a>
 </div>
 <p>Москва · выездные мероприятия по Москве и Московской области.</p>
 </div>
@@ -426,14 +435,28 @@
 <button aria-label="Закрыть" class="ls-close" type="button">×</button>
 <div class="ls-kicker">Заявка</div>
 <h3 id="formModalTitle">Расскажите о мероприятии</h3>
-<p>Оставьте контакты — мы уточним детали и подготовим предложение.</p>
-<form class="ls-form ls-modal-form-pro" id="modalForm">
-<label><span>Имя</span><input autocapitalize="words" autocomplete="name" enterkeyhint="next" name="name" placeholder="Ваше имя" required=""/></label>
-<label><span>Телефон</span><input autocomplete="tel" enterkeyhint="next" inputmode="tel" name="phone" placeholder="+7 ___ ___-__-__" required="" type="tel"/></label>
-<label><span>Тип мероприятия</span><select name="event"><option value="">Выберите тип</option><option>Свадьба</option><option>Корпоратив</option><option>Фуршет</option><option>Деловая встреча</option><option>Банкет</option><option>Бесплатная дегустация</option><option>Другое</option></select></label>
-<div class="ls-modal-form-row"><label><span>Дата</span><input autocomplete="off" name="date" type="date"/></label><label><span>Гостей</span><input autocomplete="off" inputmode="numeric" min="1" name="guests" placeholder="50" type="number"/></label></div>
-<button class="ls-btn ls-form-submit" type="submit"><span>Отправить заявку</span><b aria-hidden="true">→</b></button>
-<div class="ls-consent">Нажимая кнопку, вы соглашаетесь с <a href="privacy.html">политикой обработки персональных данных</a>.</div>
+<p>Выберите, как с нами связаться. Поля можно не заполнять.</p>
+<form class="ls-form ls-modal-form-pro" id="modalForm" method="post">
+<div class="ls-form-fields">
+<label><span>Телефон для связи</span><input aria-describedby="modalForm-phone-hint" autocomplete="tel" enterkeyhint="next" inputmode="tel" name="phone" placeholder="+7 999 123-45-67" maxlength="32" type="tel"/><small class="ls-request-hint" id="modalForm-phone-hint">Например, +7 999 123-45-67</small></label>
+<label><span>Как к вам обращаться</span><input autocapitalize="words" autocomplete="name" enterkeyhint="next" name="name" placeholder="Ваше имя" maxlength="80"/></label>
+<details class="ls-request-details ls-form-wide">
+<summary>Добавить детали мероприятия</summary>
+<div class="ls-form-fields">
+<label><span>Тип мероприятия</span><select name="event"><option value="">Выберите тип</option><option>Свадьба</option><option>Корпоратив</option><option>Фуршет</option><option>Деловая встреча</option><option>Банкет</option><option>День рождения / юбилей</option><option>Бесплатная дегустация</option><option>Другое</option></select></label>
+<label><span>Дата</span><input name="date" type="date"/></label>
+<label><span>Количество гостей</span><input inputmode="numeric" min="1" name="guests" placeholder="Например, 50" type="number"/></label>
+<label class="ls-form-wide"><span>Пожелания</span><textarea name="message" placeholder="Площадка, меню или другие детали" rows="3" maxlength="600"></textarea></label>
+</div>
+</details>
+</div>
+<div class="ls-contact-actions">
+<a class="ls-contact-action ls-contact-action--whatsapp" data-contact="whatsapp" href="https://wa.me/79262062799" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12.04 2a9.84 9.84 0 0 0-8.48 14.82L2 22l5.31-1.51A9.96 9.96 0 1 0 12.04 2Zm0 17.98a8.04 8.04 0 0 1-4.1-1.12l-.29-.17-3.15.9.92-3.07-.19-.31a8.05 8.05 0 1 1 6.81 3.77Zm4.42-6.03c-.24-.12-1.43-.7-1.65-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.01-.37-1.93-1.19-.71-.63-1.19-1.42-1.33-1.66-.14-.24-.01-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.47-.39-.4-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2.01 0 1.18.86 2.33.98 2.49.12.16 1.7 2.59 4.11 3.63.58.25 1.02.4 1.37.51.58.18 1.1.16 1.52.1.46-.07 1.43-.58 1.63-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28Z" fill="currentColor"></path></svg><span>Связаться в WhatsApp</span></a>
+<a class="ls-contact-action ls-contact-action--telegram" data-contact="telegram" href="https://t.me/+79262062799" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21.62 3.23 2.7 10.53c-1.29.52-1.28 1.24-.23 1.56l4.85 1.51 1.86 5.77c.23.64.12.89.8.89.53 0 .76-.24 1.05-.52l2.33-2.26 4.84 3.57c.89.49 1.53.24 1.75-.82l3.17-14.94c.33-1.32-.5-1.92-1.5-1.56ZM8.08 13.25l10.94-6.9c.55-.33 1.05-.15.64.22l-9.02 8.14-.35 3.74-2.21-5.2Z" fill="currentColor"></path></svg><span>Связаться в Telegram</span></a>
+<a class="ls-contact-action ls-contact-action--phone js-goal-phone" href="tel:+74951180303"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5l2.8.7a2 2 0 0 1 1.8 2.1Z"/></svg><span>Позвонить</span></a>
+</div>
+<p class="ls-form-note">Заполненные поля попадут в черновик сообщения. Ничего не отправится автоматически.</p>
+<div class="ls-consent">Перед отправкой ознакомьтесь с <a href="privacy.html">политикой обработки персональных данных</a>.</div>
 </form>
 </div>
 </div>
@@ -443,11 +466,18 @@
 <button aria-expanded="false" aria-label="Написать нам" class="ls-chat-launch" id="chatLaunch" type="button">Написать</button>
 <aside aria-labelledby="chatTitle" class="ls-chat" hidden="" id="lsChat">
 <div class="ls-chat-head"><div><small>Love Story Catering</small><strong id="chatTitle">Здравствуйте! Чем мы можем помочь?</strong></div><button aria-label="Закрыть чат" class="ls-chat-close" type="button">×</button></div>
-<form class="ls-chat-form" id="chatForm">
-<label><span>Имя</span><input autocapitalize="words" autocomplete="name" enterkeyhint="next" name="name" placeholder="Ваше имя" required=""/></label>
-<label><span>Телефон</span><input autocomplete="tel" enterkeyhint="next" inputmode="tel" name="phone" placeholder="+7 ___ ___-__-__" required="" type="tel"/></label>
-<label><span>Сообщение</span><textarea name="message" placeholder="Напишите, что планируете" required="" rows="3"></textarea></label>
-<button class="ls-btn" type="submit">Отправить в WhatsApp</button>
+<form class="ls-chat-form" id="chatForm" method="post">
+<details class="ls-request-details">
+<summary>Добавить сообщение</summary>
+<label><span>Имя</span><input autocapitalize="words" autocomplete="name" name="name" maxlength="80" placeholder="Ваше имя"/></label>
+<label><span>Телефон</span><input autocomplete="tel" inputmode="tel" name="phone" maxlength="32" placeholder="+7 999 123-45-67" type="tel"/></label>
+<label><span>Сообщение</span><textarea name="message" maxlength="600" placeholder="Напишите, что планируете" rows="3"></textarea></label>
+</details>
+<div class="ls-contact-actions">
+<a class="ls-contact-action ls-contact-action--whatsapp" data-contact="whatsapp" href="https://wa.me/79262062799" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12.04 2a9.84 9.84 0 0 0-8.48 14.82L2 22l5.31-1.51A9.96 9.96 0 1 0 12.04 2Zm0 17.98a8.04 8.04 0 0 1-4.1-1.12l-.29-.17-3.15.9.92-3.07-.19-.31a8.05 8.05 0 1 1 6.81 3.77Zm4.42-6.03c-.24-.12-1.43-.7-1.65-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.01-.37-1.93-1.19-.71-.63-1.19-1.42-1.33-1.66-.14-.24-.01-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.47-.39-.4-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2.01 0 1.18.86 2.33.98 2.49.12.16 1.7 2.59 4.11 3.63.58.25 1.02.4 1.37.51.58.18 1.1.16 1.52.1.46-.07 1.43-.58 1.63-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28Z" fill="currentColor"></path></svg><span>Связаться в WhatsApp</span></a>
+<a class="ls-contact-action ls-contact-action--telegram" data-contact="telegram" href="https://t.me/+79262062799" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21.62 3.23 2.7 10.53c-1.29.52-1.28 1.24-.23 1.56l4.85 1.51 1.86 5.77c.23.64.12.89.8.89.53 0 .76-.24 1.05-.52l2.33-2.26 4.84 3.57c.89.49 1.53.24 1.75-.82l3.17-14.94c.33-1.32-.5-1.92-1.5-1.56ZM8.08 13.25l10.94-6.9c.55-.33 1.05-.15.64.22l-9.02 8.14-.35 3.74-2.21-5.2Z" fill="currentColor"></path></svg><span>Связаться в Telegram</span></a>
+<a class="ls-contact-action ls-contact-action--phone js-goal-phone" href="tel:+74951180303"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5l2.8.7a2 2 0 0 1 1.8 2.1Z"/></svg><span>Позвонить</span></a>
+</div>
 </form>
 </aside>
 <div aria-label="Быстрые действия" class="ls-mobile-cta"><button class="js-open-form ls-mobile-calc-btn" type="button"><span>Рассчитать стоимость</span><b aria-hidden="true">→</b></button></div>

@@ -2189,3 +2189,33 @@ img{height:auto}
   #ls-catering-site .ls-contact h2{font-size:38px;line-height:1;margin-bottom:12px}
   #ls-catering-site .ls-contact-intro{margin-bottom:14px;font-size:14px}
 }
+
+/* Quote request: a short default form, with optional event details. */
+.ls-form .ls-request-details{min-width:0;border-top:1px solid var(--line);padding-top:4px}
+.ls-request-details summary{cursor:pointer;min-height:44px;padding:12px 0;color:#624431;font-weight:700}
+.ls-request-details[open]>.ls-form-fields{padding-bottom:8px}
+.ls-request-hint{color:#65574f;font-size:13px;line-height:1.45}
+.ls-request-details summary:focus-visible,.ls-contact-action:focus-visible{outline:2px solid #6d4d37;outline-offset:3px}
+
+/* Half-width pills with centered icon and label. */
+.ls-contact-actions{display:grid;min-width:0;gap:8px;justify-items:center}
+.ls-contact-action{
+  min-width:0;width:50%;min-height:48px;box-sizing:border-box;
+  display:flex;justify-content:center;align-items:center;gap:7px;
+  padding:6px 7px;border:1px solid transparent;border-radius:999px;
+  text-align:center;text-decoration:none;font-size:15px;line-height:1.15;font-weight:800;
+}
+.ls-contact-action span{min-width:0;text-wrap:balance}
+@media (max-width:359px){.ls-contact-action{font-size:14px}}
+.ls-contact-action svg{display:block;width:25px;height:25px;flex-shrink:0}
+.ls-contact-action{
+  background-image:linear-gradient(180deg,rgba(255,255,255,.52),transparent 82%);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 2px 6px rgba(68,45,34,.10);
+}
+.ls-contact-action--whatsapp{background-color:rgba(48,170,112,.30);color:#134532;border-color:#52836c}
+.ls-contact-action--telegram{background-color:rgba(48,157,216,.30);color:#134561;border-color:#4f7f96}
+.ls-contact-action--phone{background-color:rgba(237,117,96,.39);color:#582720;border-color:#a45649}
+@media (hover:hover){.ls-contact-action:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 3px 8px rgba(68,45,34,.20)}}
+.ls-chat-form .ls-request-details[open]>label{margin-top:8px}
