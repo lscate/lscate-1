@@ -2197,14 +2197,16 @@ img{height:auto}
 .ls-request-hint{color:#65574f;font-size:13px;line-height:1.45}
 .ls-request-details summary:focus-visible,.ls-contact-action:focus-visible{outline:2px solid #6d4d37;outline-offset:3px}
 
-/* Compact full-width pills with centered icon and label. */
-.ls-contact-actions{display:grid;min-width:0;gap:8px}
+/* Half-width pills with centered icon and label. */
+.ls-contact-actions{display:grid;min-width:0;gap:8px;justify-items:center}
 .ls-contact-action{
-  min-width:0;width:100%;min-height:48px;box-sizing:border-box;
-  display:flex;justify-content:center;align-items:center;gap:9px;
-  padding:6px 12px;border:1px solid transparent;border-radius:999px;
-  text-align:center;text-decoration:none;font-size:15px;line-height:1.25;font-weight:800;
+  min-width:0;width:50%;min-height:48px;box-sizing:border-box;
+  display:flex;justify-content:center;align-items:center;gap:7px;
+  padding:6px 7px;border:1px solid transparent;border-radius:999px;
+  text-align:center;text-decoration:none;font-size:15px;line-height:1.15;font-weight:800;
 }
+.ls-contact-action span{min-width:0;text-wrap:balance}
+@media (max-width:359px){.ls-contact-action{font-size:14px}}
 .ls-contact-action svg{display:block;width:25px;height:25px;flex-shrink:0}
 .ls-contact-action{
   background-image:linear-gradient(180deg,rgba(255,255,255,.52),transparent 82%);
