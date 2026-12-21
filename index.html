@@ -365,23 +365,29 @@
 <div class="ls-request-brand reveal" aria-label="Love Story Catering">
 <img alt="Love Story Catering" decoding="async" height="144" loading="lazy" src="assets/images/brand-logo.webp" width="172"/>
 </div>
-<form class="ls-form ls-form-light reveal ls-request-pro" id="mainForm">
+<form class="ls-form ls-form-light reveal ls-request-pro" id="mainForm" method="post">
 <div class="ls-form-top">
-<span class="ls-form-step">Предварительный расчёт</span>
-<strong>Расскажите о событии</strong>
-<p>Несколько деталей помогут сразу подготовить более точное предложение.</p>
+<span class="ls-form-step">Бесплатный расчёт</span>
+<strong>Запросите расчёт кейтеринга</strong>
+<p>Оставьте телефон. Детали можно добавить сейчас или обсудить с нами позже.</p>
 </div>
 <div class="ls-form-fields">
-<label><span>Имя</span><input autocapitalize="words" autocomplete="name" enterkeyhint="next" name="name" placeholder="Ваше имя" required=""/></label>
-<label><span>Телефон</span><input autocomplete="tel" enterkeyhint="next" inputmode="tel" name="phone" placeholder="+7 ___ ___-__-__" required="" type="tel"/></label>
-<label><span>Тип мероприятия</span><select name="event" required=""><option value="">Выберите тип</option><option>Свадьба</option><option>Корпоратив</option><option>Фуршет</option><option>Деловая встреча</option><option>Банкет</option><option>День рождения / юбилей</option><option>Другое</option></select></label>
-<label><span>Дата мероприятия</span><input autocomplete="off" name="date" type="date"/></label>
-<label><span>Количество гостей</span><input autocomplete="off" inputmode="numeric" min="1" name="guests" placeholder="Например, 50" type="number"/></label>
-<label class="ls-form-wide"><span>Пожелания</span><textarea name="message" placeholder="Площадка, формат, меню или другие детали" rows="3"></textarea></label>
+<label><span>Телефон для связи *</span><input aria-describedby="mainForm-phone-hint" autocomplete="tel" enterkeyhint="next" inputmode="tel" name="phone" placeholder="+7 999 123-45-67" required maxlength="32" type="tel"/><small class="ls-request-hint" id="mainForm-phone-hint">Например, +7 999 123-45-67</small></label>
+<label><span>Как к вам обращаться</span><input autocapitalize="words" autocomplete="name" enterkeyhint="next" name="name" placeholder="Ваше имя" maxlength="80"/></label>
+<details class="ls-request-details ls-form-wide">
+<summary>Добавить детали мероприятия</summary>
+<div class="ls-form-fields">
+<label><span>Тип мероприятия</span><select name="event"><option value="">Выберите тип</option><option>Свадьба</option><option>Корпоратив</option><option>Фуршет</option><option>Деловая встреча</option><option>Банкет</option><option>День рождения / юбилей</option><option>Бесплатная дегустация</option><option>Другое</option></select></label>
+<label><span>Дата</span><input name="date" type="date"/></label>
+<label><span>Количество гостей</span><input inputmode="numeric" min="1" name="guests" placeholder="Например, 50" type="number"/></label>
+<label class="ls-form-wide"><span>Пожелания</span><textarea name="message" placeholder="Площадка, меню или другие детали" rows="3" maxlength="600"></textarea></label>
 </div>
-<div aria-label="Преимущества расчёта" class="ls-form-trust"><span>Бесплатный расчёт</span><span>Меню под формат</span><span>Без обязательств</span></div>
-<button class="ls-btn ls-form-submit" type="submit"><span>Получить расчёт</span><b aria-hidden="true">→</b></button>
-<div class="ls-form-note">Свяжемся с вами, уточним детали и подготовим предложение.</div><div class="ls-consent">Отправляя заявку, вы соглашаетесь с <a href="privacy.html">политикой обработки персональных данных</a>.</div>
+</details>
+</div>
+<button aria-describedby="mainForm-next" class="ls-btn ls-form-submit" type="submit" disabled><span>Открыть заявку в WhatsApp</span><b aria-hidden="true">→</b></button>
+<p class="ls-form-note" id="mainForm-next">Откроется черновик. Нажмите «Отправить» в WhatsApp, чтобы мы получили заявку.</p>
+<div class="ls-consent">Перед отправкой ознакомьтесь с <a href="privacy.html">политикой обработки персональных данных</a>.</div>
+<p class="ls-request-alt">Без WhatsApp? <a class="js-goal-phone" href="tel:+74951180303">Позвоните нам</a>.</p>
 </form>
 
 </div>
@@ -426,14 +432,25 @@
 <button aria-label="Закрыть" class="ls-close" type="button">×</button>
 <div class="ls-kicker">Заявка</div>
 <h3 id="formModalTitle">Расскажите о мероприятии</h3>
-<p>Оставьте контакты — мы уточним детали и подготовим предложение.</p>
-<form class="ls-form ls-modal-form-pro" id="modalForm">
-<label><span>Имя</span><input autocapitalize="words" autocomplete="name" enterkeyhint="next" name="name" placeholder="Ваше имя" required=""/></label>
-<label><span>Телефон</span><input autocomplete="tel" enterkeyhint="next" inputmode="tel" name="phone" placeholder="+7 ___ ___-__-__" required="" type="tel"/></label>
-<label><span>Тип мероприятия</span><select name="event"><option value="">Выберите тип</option><option>Свадьба</option><option>Корпоратив</option><option>Фуршет</option><option>Деловая встреча</option><option>Банкет</option><option>Бесплатная дегустация</option><option>Другое</option></select></label>
-<div class="ls-modal-form-row"><label><span>Дата</span><input autocomplete="off" name="date" type="date"/></label><label><span>Гостей</span><input autocomplete="off" inputmode="numeric" min="1" name="guests" placeholder="50" type="number"/></label></div>
-<button class="ls-btn ls-form-submit" type="submit"><span>Отправить заявку</span><b aria-hidden="true">→</b></button>
-<div class="ls-consent">Нажимая кнопку, вы соглашаетесь с <a href="privacy.html">политикой обработки персональных данных</a>.</div>
+<p>Оставьте телефон. Остальное можно уточнить позже.</p>
+<form class="ls-form ls-modal-form-pro" id="modalForm" method="post">
+<div class="ls-form-fields">
+<label><span>Телефон для связи *</span><input aria-describedby="modalForm-phone-hint" autocomplete="tel" enterkeyhint="next" inputmode="tel" name="phone" placeholder="+7 999 123-45-67" required maxlength="32" type="tel"/><small class="ls-request-hint" id="modalForm-phone-hint">Например, +7 999 123-45-67</small></label>
+<label><span>Как к вам обращаться</span><input autocapitalize="words" autocomplete="name" enterkeyhint="next" name="name" placeholder="Ваше имя" maxlength="80"/></label>
+<details class="ls-request-details ls-form-wide">
+<summary>Добавить детали мероприятия</summary>
+<div class="ls-form-fields">
+<label><span>Тип мероприятия</span><select name="event"><option value="">Выберите тип</option><option>Свадьба</option><option>Корпоратив</option><option>Фуршет</option><option>Деловая встреча</option><option>Банкет</option><option>День рождения / юбилей</option><option>Бесплатная дегустация</option><option>Другое</option></select></label>
+<label><span>Дата</span><input name="date" type="date"/></label>
+<label><span>Количество гостей</span><input inputmode="numeric" min="1" name="guests" placeholder="Например, 50" type="number"/></label>
+<label class="ls-form-wide"><span>Пожелания</span><textarea name="message" placeholder="Площадка, меню или другие детали" rows="3" maxlength="600"></textarea></label>
+</div>
+</details>
+</div>
+<button aria-describedby="modalForm-next" class="ls-btn ls-form-submit" type="submit" disabled><span>Открыть заявку в WhatsApp</span><b aria-hidden="true">→</b></button>
+<p class="ls-form-note" id="modalForm-next">Откроется черновик. Нажмите «Отправить» в WhatsApp, чтобы мы получили заявку.</p>
+<div class="ls-consent">Перед отправкой ознакомьтесь с <a href="privacy.html">политикой обработки персональных данных</a>.</div>
+<p class="ls-request-alt">Без WhatsApp? <a class="js-goal-phone" href="tel:+74951180303">Позвоните нам</a>.</p>
 </form>
 </div>
 </div>
