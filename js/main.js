@@ -239,7 +239,7 @@
       select.value = 'Бесплатная дегустация';
       details.open = true;
     }
-    window.setTimeout(() => $('input[type="tel"]', modal)?.focus(), 0);
+    window.setTimeout(() => $('.ls-close', modal)?.focus(), 0);
   }
   function closeForm() {
     if (!modal || modal.hidden) return;
@@ -251,7 +251,7 @@
   $('.ls-close', modal || document)?.addEventListener('click', closeForm);
   modal?.addEventListener('click', e => { if (e.target === modal) closeForm(); });
 
-  /* The site hands a draft to WhatsApp; it cannot confirm delivery. */
+  /* Messaging links prefill a draft, but never send it. */
   function normalizeRequestPhone(value) {
     const input = value.trim();
     if (!/^\+?[0-9() .-]+$/.test(input)) return '';
@@ -261,48 +261,58 @@
     return /^[78]\d{10}$/.test(digits) ? '+7' + digits.slice(1) : '';
   }
 
-  ['mainForm', 'modalForm'].forEach(id => {
+  ['mainForm', 'modalForm', 'chatForm'].forEach(id => {
     const form = document.getElementById(id);
     if (!form) return;
     const phone = form.elements.phone;
-    const button = $('button[type="submit"]', form);
-    if (!phone || !button) return;
-    phone.addEventListener('input', () => phone.setCustomValidity(''));
+    phone?.addEventListener('input', () => phone.setCustomValidity(''));
     form.addEventListener('invalid', event => {
       const details = event.target.closest('details');
       if (details) details.open = true;
     }, true);
-    form.addEventListener('submit', event => {
-      event.preventDefault();
-      const number = normalizeRequestPhone(phone.value);
-      if (!number) {
-        phone.setCustomValidity('Проверьте номер. Для международного номера начните с + и кода страны.');
-        phone.reportValidity();
-        return;
-      }
+    form.addEventListener('submit', event => event.preventDefault());
 
-      const data = new FormData(form);
-      const lines = [
-        ['Телефон', number], ['Имя', data.get('name')],
-        ['Мероприятие', data.get('event')], ['Дата', data.get('date')],
-        ['Гостей', data.get('guests')], ['Пожелания', data.get('message')]
-      ];
-      const text = [
-        'Здравствуйте! Хочу получить расчёт Love Story Catering.',
-        '',
-        ...lines.filter(([, value]) => value?.trim()).map(([label, value]) => label + ': ' + value.trim())
-      ].join('\n');
-      goal('quote_whatsapp_handoff');
-      window.location.assign('https://wa.me/79262062799?text=' + encodeURIComponent(text));
+    $$('[data-contact]', form).forEach(link => {
+      const address = link.href;
+      link.addEventListener('click', event => {
+        link.href = address;
+        const rawPhone = phone?.value.trim();
+        const number = rawPhone ? normalizeRequestPhone(rawPhone) : '';
+        if (rawPhone && !number) {
+          event.preventDefault();
+          phone.closest('details')?.setAttribute('open', '');
+          phone.setCustomValidity('Проверьте номер. Для международного номера начните с + и кода страны.');
+          phone.reportValidity();
+          return;
+        }
+        if (!form.reportValidity()) {
+          event.preventDefault();
+          return;
+        }
+        const data = new FormData(form);
+        const lines = [
+          ['Телефон', number], ['Имя', data.get('name')],
+          ['Мероприятие', data.get('event')], ['Дата', data.get('date')],
+          ['Гостей', data.get('guests')], [id === 'chatForm' ? 'Сообщение' : 'Пожелания', data.get('message')]
+        ].filter(([, value]) => value?.trim()).map(([label, value]) => label + ': ' + value.trim());
+        if (lines.length) {
+          const url = new URL(address);
+          const greeting = id === 'chatForm' ? 'Здравствуйте! Пишу с сайта Love Story Catering.' : 'Здравствуйте! Хочу получить расчёт Love Story Catering.';
+          url.searchParams.set('text', [greeting, '', ...lines].join('\n'));
+          link.href = url.href;
+          window.setTimeout(() => { link.href = address; }, 0);
+        }
+        const channel = link.dataset.contact;
+        const metric = id === 'chatForm' ? 'chat_' + channel : 'quote_' + channel + '_handoff';
+        goal(metric);
+      });
     });
-    button.disabled = false;
   });
 
-  /* Chat -> WhatsApp */
+  /* Contact panel */
   const chat = $('#lsChat');
   const chatLaunch = $('#chatLaunch');
   const chatClose = $('.ls-chat-close');
-  const chatForm = $('#chatForm');
 
   function openChat() {
     if (!chat) return;
@@ -312,7 +322,7 @@
     document.body.classList.add('chat-open');
     chatLaunch?.setAttribute('aria-expanded', 'true');
     goal('chat_open');
-    window.setTimeout(() => $('input', chat)?.focus(), 0);
+    window.setTimeout(() => chatClose?.focus(), 0);
   }
   function closeChat() {
     if (!chat || chat.hidden) return;
@@ -322,20 +332,6 @@
   }
   chatLaunch?.addEventListener('click', openChat);
   chatClose?.addEventListener('click', closeChat);
-  chatForm?.addEventListener('submit', e => {
-    e.preventDefault();
-    const data = new FormData(chatForm);
-    const text = [
-      'Здравствуйте! Заявка с сайта Love Story Catering.',
-      '',
-      `Имя: ${data.get('name') || '—'}`,
-      `Телефон: ${data.get('phone') || '—'}`,
-      `Сообщение: ${data.get('message') || '—'}`
-    ].join('\n');
-    goal('chat_whatsapp');
-    window.open(`https://wa.me/79262062799?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
-  });
-
   /* Existing and new Yandex Metrika goals */
   $$('.js-goal-phone').forEach(a => a.addEventListener('click', () => goal('click_phone')));
   $$('.js-goal-whatsapp').forEach(a => a.addEventListener('click', () => goal('click_whatsapp')));
