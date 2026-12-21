@@ -2189,3 +2189,14 @@ img{height:auto}
   #ls-catering-site .ls-contact h2{font-size:38px;line-height:1;margin-bottom:12px}
   #ls-catering-site .ls-contact-intro{margin-bottom:14px;font-size:14px}
 }
+
+/* Quote request: a short default form, with optional event details. */
+.ls-form .ls-request-details{min-width:0;border-top:1px solid var(--line);padding-top:4px}
+.ls-request-details summary{cursor:pointer;min-height:44px;padding:12px 0;color:#624431;font-weight:700}
+.ls-request-details[open]>.ls-form-fields{padding-bottom:8px}
+.ls-request-hint,.ls-request-alt{color:#65574f;font-size:13px;line-height:1.45}
+.ls-request-alt{margin:0}
+.ls-request-alt a{color:#624431;text-decoration:underline;text-underline-offset:2px}
+.ls-form-submit:disabled{opacity:.55;cursor:not-allowed}
+.ls-form-submit>span{min-width:0;white-space:normal;text-align:left}
+.ls-request-details summary:focus-visible,.ls-request-alt a:focus-visible{outline:2px solid #6d4d37;outline-offset:3px}
