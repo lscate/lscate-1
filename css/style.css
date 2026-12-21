@@ -2197,18 +2197,17 @@ img{height:auto}
 .ls-request-hint{color:#65574f;font-size:13px;line-height:1.45}
 .ls-request-details summary:focus-visible,.ls-contact-action:focus-visible{outline:2px solid #6d4d37;outline-offset:3px}
 
-/* Each channel is a full-width, comfortably tappable action. */
+/* Compact full-width pills with centered icon and label. */
 .ls-contact-actions{display:grid;min-width:0;gap:8px}
 .ls-contact-action{
-  min-width:0;width:100%;min-height:77px;box-sizing:border-box;
-  display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;
-  padding:7px 12px;border:1px solid transparent;border-radius:12px;
+  min-width:0;width:100%;min-height:48px;box-sizing:border-box;
+  display:flex;justify-content:center;align-items:center;gap:9px;
+  padding:6px 12px;border:1px solid transparent;border-radius:999px;
   text-align:center;text-decoration:none;font-size:15px;line-height:1.25;font-weight:800;
 }
-.ls-contact-action svg{display:block;width:40px;height:40px;flex-shrink:0}
+.ls-contact-action svg{display:block;width:25px;height:25px;flex-shrink:0}
 .ls-contact-action--whatsapp{background:#087f4b;color:#fff}
 .ls-contact-action--telegram{background:#0876aa;color:#fff}
-.ls-contact-action--phone{min-height:52px;flex-direction:row;gap:9px;background:#fff;color:#624431;border-color:#cdbdaf}
-.ls-contact-action--phone svg{width:24px;height:24px}
+.ls-contact-action--phone{background:#75452f;color:#fff}
 @media (hover:hover){.ls-contact-action:hover{filter:brightness(.93)}}
 .ls-chat-form .ls-request-details[open]>label{margin-top:8px}
